@@ -9,6 +9,75 @@ import { Photo } from "./photo";
 /* ------------------------------------------------------------------ */
 /* Carosello Maison ("Le maison da regalare")                          */
 /* ------------------------------------------------------------------ */
+export function HeroSlider() {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const slides = [
+    { src: "/img/selezione-001.webp", alt: "Borsa Miu Miu rossa matelassé", label: "Borse selezionate" },
+    { src: "/img/selezione-002.webp", alt: "Mini bauletto Louis Vuitton Monogram", label: "Icone di seconda mano" },
+    { src: "/img/selezione-005.webp", alt: "Borsa Balenciaga Hourglass rosa", label: "Fino al 50% in meno" },
+    { src: "/img/fa938c1ba82a08.webp", alt: "Borsa indossata a tracolla", label: "Qualità, stile, convenienza" },
+  ];
+
+  const nudge = (dir: -1 | 1) => {
+    const el = trackRef.current;
+    if (!el) return;
+    el.scrollBy({ left: dir * Math.max(260, el.clientWidth * 0.72), behavior: "smooth" });
+  };
+
+  return (
+    <div className="absolute inset-0">
+      <div
+        ref={trackRef}
+        aria-label="Borse di seconda mano REFINED"
+        className="no-scrollbar flex h-full snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-3 py-3 sm:gap-4 sm:px-4 sm:py-4 lg:px-6 lg:py-6"
+      >
+        {slides.map((slide, i) => (
+          <div
+            key={slide.src}
+            className="group relative h-full min-w-[82%] snap-start overflow-hidden rounded-[8px] border border-sand bg-cream sm:min-w-[68%] lg:min-w-[86%]"
+          >
+            <Photo
+              src={slide.src}
+              alt={slide.alt}
+              w={900}
+              h={1100}
+              sizes="(min-width: 1024px) 55vw, 88vw"
+              priority={i === 0}
+              className="h-full w-full object-cover transition-transform duration-700 ease-luxe group-hover:scale-[1.025]"
+            />
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/65 via-ink/15 to-transparent px-5 pb-5 pt-14 sm:px-6 sm:pb-6">
+              <span className="inline-flex rounded-full border border-ivory/40 bg-ink/25 px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.16em] text-ivory backdrop-blur-sm">
+                {slide.label}
+              </span>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="absolute bottom-5 right-5 z-20 flex gap-2 sm:bottom-7 sm:right-7">
+        <button
+          type="button"
+          onClick={() => nudge(-1)}
+          aria-label="Foto precedente"
+          className="grid h-10 w-10 place-items-center rounded-full border border-ivory/70 bg-ivory/90 text-ink shadow-sm transition-colors hover:bg-ivory"
+        >
+          <ChevronLeft />
+        </button>
+        <button
+          type="button"
+          onClick={() => nudge(1)}
+          aria-label="Foto successiva"
+          className="grid h-10 w-10 place-items-center rounded-full border border-ivory/70 bg-ivory/90 text-ink shadow-sm transition-colors hover:bg-ivory"
+        >
+          <ChevronRight />
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Carosello Maison ("Le maison da regalare")                          */
+/* ------------------------------------------------------------------ */
 export function MaisonSlider() {
   const trackRef = useRef<HTMLDivElement>(null);
 
