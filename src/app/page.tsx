@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MaisonSlider } from "@/components/home-interactive";
+import { HeroSlider, MaisonSlider } from "@/components/home-interactive";
 import {
   ArrowRight,
   PlusIcon,
@@ -37,7 +37,7 @@ export default async function HomePage() {
               className="mt-5 animate-rise font-display text-[clamp(2.5rem,5.4vw,4.6rem)] font-semibold leading-[1.01] tracking-[-0.015em] text-ink"
               style={{ animationDelay: "90ms" }}
             >
-              L’arte del <em className="font-normal italic text-burgundy">dettaglio.</em>
+              Borse di seconda mano ai migliori prezzi. <em className="font-normal italic text-burgundy">Fino al 50%.</em>
             </h1>
             <p
               className="mt-5 max-w-lg animate-rise text-[15px] leading-relaxed text-stone sm:text-base"
@@ -60,18 +60,12 @@ export default async function HomePage() {
             </div>
           </div>
 
-          {/* Immagine campagna a destra */}
+          {/* Carosello fotografico dei modelli disponibili */}
           <div className="relative order-1 aspect-[4/3] overflow-hidden bg-cream sm:aspect-[16/10] lg:order-2 lg:aspect-auto">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/editorial.jpg"
-              alt="Borsa nera trapuntata con catena dorata"
-              fetchPriority="high"
-              className="h-full w-full animate-kenburns object-cover object-center"
-            />
+            <HeroSlider />
             <div
               aria-hidden
-              className="pointer-events-none absolute inset-y-0 left-0 hidden w-24 bg-gradient-to-r from-ivory to-transparent lg:block"
+              className="pointer-events-none absolute inset-y-0 left-0 z-10 hidden w-16 bg-gradient-to-r from-ivory/70 to-transparent lg:block"
             />
           </div>
         </div>
