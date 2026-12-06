@@ -37,7 +37,7 @@ export default async function HomePage() {
               className="mt-5 animate-rise font-display text-[clamp(2.5rem,5.4vw,4.6rem)] font-semibold leading-[1.01] tracking-[-0.015em] text-ink"
               style={{ animationDelay: "90ms" }}
             >
-              Borse di seconda mano ai migliori prezzi. <em className="font-normal italic text-burgundy">Fino al 50%.</em>
+              Trattiamo borse di seconda mano ai migliori prezzi. <em className="font-normal italic text-burgundy">Fino al 50%.</em>
             </h1>
             <p
               className="mt-5 max-w-lg animate-rise text-[15px] leading-relaxed text-stone sm:text-base"
