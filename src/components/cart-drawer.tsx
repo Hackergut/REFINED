@@ -118,7 +118,7 @@ export function CartDrawer({ upsells = [] }: { upsells?: CardProduct[] }) {
       <div
         onClick={close}
         aria-hidden
-        className={`absolute inset-0 bg-ink/55 backdrop-blur-[2px] transition-opacity duration-400 ${
+        className={`absolute inset-0 bg-ink/55 transition-opacity duration-400 ${
           isOpen ? "opacity-100" : "opacity-0"
         }`}
       />

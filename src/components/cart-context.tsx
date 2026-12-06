@@ -172,7 +172,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
           id: product.id,
           slug: product.slug,
           name: product.name,
-          maison: maisonName(product.maison),
+          maison: maisonName(product),
           color: product.color,
           size,
           priceCents: product.priceCents,

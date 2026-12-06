@@ -1,8 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import "@fontsource-variable/cormorant/wght.css";
-import "@fontsource-variable/cormorant/wght-italic.css";
-import "@fontsource-variable/work-sans/wght.css";
 import "./globals.css";
 import { CartDrawer } from "@/components/cart-drawer";
 import { CartProvider } from "@/components/cart-context";
@@ -24,15 +21,15 @@ export const viewport: Viewport = {
 };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
-  const catalog = (await getProducts()).map(toCard);
+  const catalog = await getProducts().then(
+    (products) => products.map(toCard),
+    () => [],
+  );
   const upsells = catalog.filter((p) => p.category === "portafogli").slice(0, 4);
 
   return (
     <html lang="it">
       <body>
-        <noscript>
-          <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>
-        </noscript>
         <CartProvider>
           <a
             href="#main"

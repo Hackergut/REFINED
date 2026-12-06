@@ -18,7 +18,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const product = await getProductBySlug((await params).slug);
   if (!product) notFound();
 
-  const maison = maisonName(product.maison);
+  const maison = maisonName(product);
   const related = (await getProducts())
     .filter((item) => item.id !== product.id && item.category === product.category)
     .sort((a, b) => Number(b.maison === product.maison) - Number(a.maison === product.maison))

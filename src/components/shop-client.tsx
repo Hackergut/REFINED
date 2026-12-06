@@ -5,7 +5,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import {
   COLOR_FAMILIES,
-  MAISONS,
+  catalogMaisons,
   PRICE_BANDS,
   SORTS,
   STORE_CATEGORIES,
@@ -27,7 +27,7 @@ type Filters = {
   onSale: boolean;
 };
 
-function parseFilters(sp: URLSearchParams): Filters {
+function parseFilters(sp: URLSearchParams, maisonSlugs: string[]): Filters {
   const list = (key: string, allowed: readonly string[]) =>
     (sp.get(key) ?? "")
       .split(",")
@@ -42,7 +42,7 @@ function parseFilters(sp: URLSearchParams): Filters {
     ),
     maisons: list(
       "maison",
-      MAISONS.map((m) => m.slug),
+      maisonSlugs,
     ),
     colors: list(
       "color",
@@ -68,7 +68,7 @@ function matches(p: CardProduct, f: Filters, skip?: "categories" | "maisons" | "
   if (f.onSale && salePercent(p.priceCents, p.compareAtPriceCents) === 0) return false;
   const q = f.q.trim().toLowerCase();
   if (q) {
-    const haystack = `${p.name} ${maisonName(p.maison)} ${p.color} ${p.tagline} ${p.category}`.toLowerCase();
+    const haystack = `${p.name} ${maisonName(p)} ${p.color} ${p.tagline} ${p.category}`.toLowerCase();
     if (!q.split(/\s+/).every((word) => haystack.includes(word))) return false;
   }
   return true;
@@ -141,7 +141,14 @@ export function ShopClient({ products }: { products: CardProduct[] }) {
   const pathname = usePathname();
   const [sheetOpen, setSheetOpen] = useState(false);
 
-  const filters = useMemo(() => parseFilters(new URLSearchParams(searchParams.toString())), [searchParams]);
+  const filterKey = searchParams.toString();
+  const maisons = useMemo(() => catalogMaisons(products), [products]);
+  const filters = useMemo(
+    () => parseFilters(new URLSearchParams(filterKey), maisons.map((maison) => maison.slug)),
+    [filterKey, maisons],
+  );
+  const [page, setPage] = useState({ key: "", count: 24 });
+  const visibleCount = page.key === filterKey ? page.count : 24;
 
   const update = (mutate: (params: URLSearchParams) => void) => {
     const params = new URLSearchParams(window.location.search);
@@ -187,7 +194,7 @@ export function ShopClient({ products }: { products: CardProduct[] }) {
       category: Object.fromEntries(
         STORE_CATEGORIES.map((c) => [c.slug, count("categories", (p) => p.category === c.slug)]),
       ),
-      maison: Object.fromEntries(MAISONS.map((m) => [m.slug, count("maisons", (p) => p.maison === m.slug)])),
+      maison: Object.fromEntries(maisons.map((m) => [m.slug, count("maisons", (p) => p.maison === m.slug)])),
       color: Object.fromEntries(
         COLOR_FAMILIES.map((c) => [c.slug, count("colors", (p) => p.colorFamily === c.slug)]),
       ),
@@ -195,10 +202,10 @@ export function ShopClient({ products }: { products: CardProduct[] }) {
         PRICE_BANDS.map((b) => [b.slug, count("price", (p) => p.priceCents >= b.min && p.priceCents <= b.max)]),
       ),
     };
-  }, [products, filters]);
+  }, [products, filters, maisons]);
 
   const singleCat = filters.categories.length === 1 ? STORE_CATEGORIES.find((c) => c.slug === filters.categories[0]) : null;
-  const singleMaison = filters.maisons.length === 1 ? MAISONS.find((m) => m.slug === filters.maisons[0]) : null;
+  const singleMaison = filters.maisons.length === 1 ? maisons.find((m) => m.slug === filters.maisons[0]) : null;
 
   const headingTitle = singleMaison
     ? singleMaison.name
@@ -219,7 +226,7 @@ export function ShopClient({ products }: { products: CardProduct[] }) {
     })),
     ...filters.maisons.map((slug) => ({
       key: `maison-${slug}`,
-      label: MAISONS.find((m) => m.slug === slug)?.name ?? slug,
+      label: maisons.find((m) => m.slug === slug)?.name ?? slug,
       remove: () => toggleIn("maison", slug),
     })),
     ...filters.colors.map((slug) => ({
@@ -299,7 +306,7 @@ export function ShopClient({ products }: { products: CardProduct[] }) {
 
       <fieldset>
         <legend className="eyebrow mb-2 text-gold-deep">Maison</legend>
-        {MAISONS.map((m) => (
+        {maisons.map((m) => (
           <CheckRow
             key={m.slug}
             label={m.name}
@@ -510,8 +517,9 @@ export function ShopClient({ products }: { products: CardProduct[] }) {
               </button>
             </div>
           ) : (
+            <>
             <ul className="mt-6 grid grid-cols-2 gap-x-3.5 gap-y-8 sm:gap-x-5 sm:gap-y-10 md:grid-cols-3 lg:gap-x-6">
-              {visible.map((p, i) => (
+              {visible.slice(0, visibleCount).map((p, i) => (
                 <li key={p.id}>
                   <ProductCard
                     product={p}
@@ -521,6 +529,14 @@ export function ShopClient({ products }: { products: CardProduct[] }) {
                 </li>
               ))}
             </ul>
+            {visible.length > visibleCount && (
+              <div className="mt-8 text-center">
+                <button className="btn btn-outline" type="button" onClick={() => setPage({ key: filterKey, count: visibleCount + 24 })}>
+                  Mostra altri prodotti
+                </button>
+              </div>
+            )}
+            </>
           )}
         </div>
       </div>

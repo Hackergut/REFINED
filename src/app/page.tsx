@@ -7,11 +7,10 @@ import {
 } from "@/components/icons";
 import { Photo } from "@/components/photo";
 import { ProductCard } from "@/components/product-card";
-import { Reveal } from "@/components/reveal";
-import { GIFT_COLLECTIONS, HOME_FAQS, STORE_CATEGORIES } from "@/lib/catalog";
+import { catalogMaisons, GIFT_COLLECTIONS, HOME_FAQS, STORE_CATEGORIES } from "@/lib/catalog";
 import { getProducts, toCard } from "@/lib/queries";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export default async function HomePage() {
   const all = await getProducts();
@@ -87,8 +86,8 @@ export default async function HomePage() {
           </div>
 
           <div className="grid grid-cols-2 gap-2.5 sm:gap-4 md:grid-cols-3 lg:grid-cols-5">
-            {STORE_CATEGORIES.map((cat, i) => (
-              <Reveal key={cat.slug} delay={i * 50}>
+            {STORE_CATEGORIES.map((cat) => (
+              <div key={cat.slug}>
                 <Link
                   href={`/shop?category=${cat.slug}`}
                   className="group relative block aspect-[4/5] overflow-hidden rounded-[6px] border border-sand bg-ink"
@@ -109,7 +108,7 @@ export default async function HomePage() {
                     </span>
                   </div>
                 </Link>
-              </Reveal>
+              </div>
             ))}
           </div>
         </div>
@@ -118,7 +117,7 @@ export default async function HomePage() {
       {/* 4. IDEE REGALO PER LEI (#F3EFE8 — 3 card editoriali) */}
       <section className="bg-cream py-14 sm:py-20">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
-          <Reveal className="max-w-xl">
+          <div className="max-w-xl">
             <p className="eyebrow text-gold-deep">Selezione dedicata</p>
             <h2 className="mt-2 font-display text-[2rem] font-semibold leading-tight text-ink sm:text-[2.75rem]">
               Come si indossano
@@ -126,11 +125,11 @@ export default async function HomePage() {
             <p className="mt-2.5 text-sm leading-relaxed text-stone sm:text-base">
               Una selezione di look con borse a spalla e a tracolla.
             </p>
-          </Reveal>
+          </div>
 
           <div className="mt-8 grid gap-4 sm:gap-6 md:grid-cols-3">
-            {GIFT_COLLECTIONS.map((col, i) => (
-              <Reveal key={col.slug} delay={i * 90}>
+            {GIFT_COLLECTIONS.map((col) => (
+              <div key={col.slug}>
                 <Link
                   href={col.href}
                   className="group relative block aspect-[4/5] overflow-hidden rounded-[8px] border border-sand bg-ink"
@@ -157,7 +156,7 @@ export default async function HomePage() {
                     </span>
                   </div>
                 </Link>
-              </Reveal>
+              </div>
             ))}
           </div>
         </div>
@@ -166,7 +165,7 @@ export default async function HomePage() {
       {/* 5. I REGALI PIÙ AMATI (#FAF8F5 — griglia 8 bestseller con sconti e Aggiungi rapido) */}
       <section className="bg-ivory py-14 sm:py-20">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
-          <Reveal className="flex flex-wrap items-end justify-between gap-4">
+          <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="eyebrow text-gold-deep">La selezione</p>
               <h2 className="mt-2 font-display text-[2rem] font-semibold leading-tight text-ink sm:text-[2.75rem]">
@@ -177,13 +176,13 @@ export default async function HomePage() {
               Vedi tutti i modelli
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
-          </Reveal>
+          </div>
 
           <div className="mt-8 grid grid-cols-2 gap-x-3.5 gap-y-8 sm:gap-x-5 sm:gap-y-10 lg:grid-cols-4 lg:gap-x-6">
             {bestsellers.map((p, i) => (
-              <Reveal key={p.id} delay={(i % 4) * 60}>
+              <div key={p.id}>
                 <ProductCard product={p} priority={i < 4} />
-              </Reveal>
+              </div>
             ))}
           </div>
 
@@ -198,7 +197,7 @@ export default async function HomePage() {
       {/* 6. LE MAISON DA REGALARE (#F3EFE8 — 8 maison originali curatoriali) */}
       <section className="border-t border-sand bg-cream pb-8 pt-14 sm:pt-20">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
-          <Reveal className="flex flex-wrap items-end justify-between gap-4">
+          <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="eyebrow text-gold-deep">Collezioni selezionate</p>
               <h2 className="mt-2 font-display text-[2rem] font-semibold leading-tight text-ink sm:text-[2.75rem]">
@@ -214,15 +213,15 @@ export default async function HomePage() {
             >
               Scopri tutte le maison →
             </Link>
-          </Reveal>
-          <MaisonSlider />
+          </div>
+          <MaisonSlider maisons={catalogMaisons(cards)} />
         </div>
       </section>
 
       {/* 9. FAQ ACCORDION (#F3EFE8 — "Informazioni sulla vetrina") */}
       <section className="bg-cream py-14 sm:py-20" aria-labelledby="faq-heading">
         <div className="mx-auto max-w-3xl px-4 sm:px-8">
-          <Reveal className="text-center">
+          <div className="text-center">
             <p className="eyebrow text-gold-deep">Domande frequenti</p>
             <h2
               id="faq-heading"
@@ -230,7 +229,7 @@ export default async function HomePage() {
             >
               Informazioni sulla vetrina
             </h2>
-          </Reveal>
+          </div>
 
           <div className="mt-9 divide-y divide-sand border-y border-sand">
             {HOME_FAQS.map((item, i) => (

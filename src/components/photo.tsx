@@ -18,17 +18,17 @@ type PhotoProps = {
  * several widths so each device downloads only what it needs.
  */
 export function Photo({ src, alt, w, h, sizes, className, style, priority }: PhotoProps) {
-  const remote = src.startsWith("http");
+  const responsive = photoUrl(src, w, h) !== src;
   const ratio = h / w;
   const widths = [0.5, 1, 1.5, 2].map((m) => Math.round(w * m));
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={remote ? photoUrl(src, w, h) : src}
+      src={responsive ? photoUrl(src, w, h) : src}
       srcSet={
-        remote ? widths.map((x) => `${photoUrl(src, x, Math.round(x * ratio))} ${x}w`).join(", ") : undefined
+        responsive ? widths.map((x) => `${photoUrl(src, x, Math.round(x * ratio))} ${x}w`).join(", ") : undefined
       }
-      sizes={remote ? (sizes ?? `${w}px`) : undefined}
+      sizes={responsive ? (sizes ?? `${w}px`) : undefined}
       alt={alt}
       width={w}
       height={h}

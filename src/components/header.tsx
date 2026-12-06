@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ANNOUNCEMENTS, MAISONS, formatMoney, maisonName, type CardProduct } from "@/lib/catalog";
+import { ANNOUNCEMENTS, catalogMaisons, formatMoney, maisonName, type CardProduct } from "@/lib/catalog";
 import { useCart } from "./cart-context";
 import { BagIcon, ChevronDown, ChevronLeft, ChevronRight, CloseIcon, GiftIcon, MenuIcon, SearchIcon } from "./icons";
 import { Photo } from "./photo";
@@ -21,6 +21,7 @@ const EXTRA_LINKS = [
 ];
 
 export function Header({ searchCatalog = [] }: { searchCatalog?: CardProduct[] }) {
+  const maisons = useMemo(() => catalogMaisons(searchCatalog), [searchCatalog]);
   const pathname = usePathname();
   const { count, ready, open } = useCart();
   const [annIndex, setAnnIndex] = useState(0);
@@ -81,7 +82,7 @@ export function Header({ searchCatalog = [] }: { searchCatalog?: CardProduct[] }
     const words = q.split(/\s+/);
     return searchCatalog
       .filter((p) => {
-        const hay = `${p.name} ${maisonName(p.maison)} ${p.category} ${p.color} ${p.tagline}`.toLowerCase();
+        const hay = `${p.name} ${maisonName(p)} ${p.category} ${p.color} ${p.tagline}`.toLowerCase();
         return words.every((w) => hay.includes(w));
       })
       .slice(0, 8);
@@ -173,7 +174,7 @@ export function Header({ searchCatalog = [] }: { searchCatalog?: CardProduct[] }
                       </Link>
                     </div>
                     <ul className="grid grid-cols-2 gap-1">
-                      {MAISONS.map((m) => (
+                      {maisons.map((m) => (
                         <li key={m.slug}>
                           <Link
                             href={`/shop?maison=${m.slug}`}
@@ -181,7 +182,6 @@ export function Header({ searchCatalog = [] }: { searchCatalog?: CardProduct[] }
                             className="block rounded-[4px] px-2.5 py-2 transition-colors hover:bg-cream"
                           >
                             <span className="block text-sm font-medium text-ink">{m.name}</span>
-                            <span className="block text-[11px] text-stone">{m.city}</span>
                           </Link>
                         </li>
                       ))}
@@ -317,14 +317,14 @@ export function Header({ searchCatalog = [] }: { searchCatalog?: CardProduct[] }
                 </button>
                 {mobileMaisonOpen && (
                   <ul className="mb-3 space-y-1 pl-3">
-                    {MAISONS.map((m) => (
+                    {maisons.map((m) => (
                       <li key={m.slug}>
                         <Link
                           href={`/shop?maison=${m.slug}`}
                           onClick={() => setMenuOpen(false)}
                           className="block py-1.5 text-sm text-stone hover:text-ink"
                         >
-                          {m.name} <span className="text-xs opacity-70">· {m.city}</span>
+                          {m.name}
                         </Link>
                       </li>
                     ))}
@@ -360,7 +360,7 @@ export function Header({ searchCatalog = [] }: { searchCatalog?: CardProduct[] }
         <div
           onClick={() => setSearchOpen(false)}
           aria-hidden
-          className={`absolute inset-0 bg-ink/60 backdrop-blur-[2px] transition-opacity duration-300 ${
+          className={`absolute inset-0 bg-ink/60 transition-opacity duration-300 ${
             searchOpen ? "opacity-100" : "opacity-0"
           }`}
         />
@@ -410,7 +410,7 @@ export function Header({ searchCatalog = [] }: { searchCatalog?: CardProduct[] }
                       </div>
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-[10px] uppercase tracking-[0.14em] text-gold-deep">
-                          {maisonName(p.maison)}
+                          {maisonName(p)}
                         </p>
                         <p className="truncate font-display text-lg font-semibold leading-tight">{p.name}</p>
                         <p className="mt-0.5 flex items-center gap-2 text-xs tabular-nums">

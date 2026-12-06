@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRef } from "react";
-import { MAISONS } from "@/lib/catalog";
+import { type Maison } from "@/lib/catalog";
 import { ChevronLeft, ChevronRight } from "./icons";
 import { Photo } from "./photo";
 
@@ -21,7 +21,7 @@ export function HeroSlider() {
   const nudge = (dir: -1 | 1) => {
     const el = trackRef.current;
     if (!el) return;
-    el.scrollBy({ left: dir * Math.max(260, el.clientWidth * 0.72), behavior: "smooth" });
+    el.scrollBy({ left: dir * Math.max(260, el.clientWidth * 0.72), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   };
 
   return (
@@ -78,13 +78,13 @@ export function HeroSlider() {
 /* ------------------------------------------------------------------ */
 /* Carosello Maison ("Le maison da regalare")                          */
 /* ------------------------------------------------------------------ */
-export function MaisonSlider() {
+export function MaisonSlider({ maisons }: { maisons: Maison[] }) {
   const trackRef = useRef<HTMLDivElement>(null);
 
   const nudge = (dir: -1 | 1) => {
     const el = trackRef.current;
     if (!el) return;
-    el.scrollBy({ left: dir * Math.max(260, el.clientWidth * 0.72), behavior: "smooth" });
+    el.scrollBy({ left: dir * Math.max(260, el.clientWidth * 0.72), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   };
 
   return (
@@ -112,7 +112,7 @@ export function MaisonSlider() {
         ref={trackRef}
         className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:px-0"
       >
-        {MAISONS.map((m) => (
+        {maisons.map((m) => (
           <Link
             key={m.slug}
             href={`/shop?maison=${m.slug}`}

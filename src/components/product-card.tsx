@@ -76,7 +76,7 @@ export function ProductCard({
             type="button"
             onClick={handleQuickAdd}
             aria-label={`Aggiungi ${product.name} al carrello`}
-            className="absolute bottom-2.5 right-2.5 inline-flex h-9 items-center gap-1.5 rounded-[4px] border border-ink/15 bg-ivory/95 px-3 text-[11px] font-medium uppercase tracking-[0.08em] text-ink shadow-sm backdrop-blur-sm transition-all duration-300 hover:border-ink hover:bg-ink hover:text-ivory lg:inset-x-2.5 lg:justify-center lg:translate-y-1.5 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100 lg:focus-visible:translate-y-0 lg:focus-visible:opacity-100"
+            className="absolute bottom-2.5 right-2.5 inline-flex h-9 items-center gap-1.5 rounded-[4px] border border-ink/15 bg-ivory/95 px-3 text-[11px] font-medium uppercase tracking-[0.08em] text-ink shadow-sm transition-all duration-300 hover:border-ink hover:bg-ink hover:text-ivory lg:inset-x-2.5 lg:justify-center lg:translate-y-1.5 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100 lg:focus-visible:translate-y-0 lg:focus-visible:opacity-100"
           >
             {added ? (
               <>
@@ -94,7 +94,7 @@ export function ProductCard({
       </div>
 
       <div className="mt-3 flex flex-1 flex-col">
-        <p className="text-[11px] uppercase tracking-[0.12em] text-gold-deep">{maisonName(product.maison)}</p>
+        <p className="text-[11px] uppercase tracking-[0.12em] text-gold-deep">{maisonName(product)}</p>
         <h3 className="mt-0.5 font-display text-[1.15rem] font-semibold leading-snug text-ink sm:text-[1.25rem]">
           <Link href={href} className="transition-colors hover:text-gold-deep">
             {product.name}

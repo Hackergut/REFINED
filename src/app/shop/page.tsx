@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { ShopClient } from "@/components/shop-client";
 import { getProducts, toCard } from "@/lib/queries";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Catalogo",

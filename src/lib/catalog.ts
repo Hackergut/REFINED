@@ -9,6 +9,7 @@ export type CardProduct = {
   tagline: string;
   category: string;
   maison: string;
+  maisonLabel?: string;
   collection: string;
   color: string;
   colorFamily: string;
@@ -92,312 +93,64 @@ export const GIFT_COLLECTIONS = [
   }
 ] as const;
 
-export const MAISONS: { slug: string; name: string; image: string; alt: string; city: string; blurb: string }[] = [
-  {
-    "slug": "balenciaga",
-    "name": "Balenciaga",
-    "image": "/img/selezione-005.webp",
-    "alt": "Balenciaga · Hourglass XS rosa",
-    "city": "",
-    "blurb": "Esplora la selezione"
-  },
-  {
-    "slug": "bottega-veneta",
-    "name": "Bottega Veneta",
-    "image": "/img/classico-16323089727791.webp",
-    "alt": "Bottega Veneta · Metallic Lambskin Maxi Intrecciato Padded The Belt Cassette Bag Silver",
-    "city": "",
-    "blurb": "Esplora la selezione"
-  },
-  {
-    "slug": "burberry",
-    "name": "Burberry",
-    "image": "/img/classico-16323088679215.webp",
-    "alt": "Burberry · Lambskin Quilted Small Lola Bag White",
-    "city": "",
-    "blurb": "Esplora la selezione"
-  },
-  {
-    "slug": "chanel",
-    "name": "Chanel",
-    "image": "/img/selezione-007.webp",
-    "alt": "Chanel · Reissue 2.55 portatelefono",
-    "city": "",
-    "blurb": "Esplora la selezione"
-  },
-  {
-    "slug": "chloe",
-    "name": "Chloé",
-    "image": "/img/selezione-013.webp",
-    "alt": "Chloé · Paraty grigia",
-    "city": "",
-    "blurb": "Esplora la selezione"
-  },
-  {
-    "slug": "christian-dior",
-    "name": "Christian Dior",
-    "image": "/img/classico-16323083436335.webp",
-    "alt": "Christian Dior · Lambskin Cannage Gradient Small My ABCDior Lady Dior Pink",
-    "city": "",
-    "blurb": "Esplora la selezione"
-  },
-  {
-    "slug": "celine",
-    "name": "Céline",
-    "image": "/img/selezione-006.webp",
-    "alt": "Céline · Trapeze tricolore",
-    "city": "",
-    "blurb": "Esplora la selezione"
-  },
-  {
-    "slug": "dior",
-    "name": "Dior",
-    "image": "/img/selezione-004.webp",
-    "alt": "Dior · Saddle Ultra Matte nera",
-    "city": "",
-    "blurb": "Esplora la selezione"
-  },
-  {
-    "slug": "dior-groove-25",
-    "name": "Dior Groove 25",
-    "image": "/img/pinterest-baule-d-classic-25cm.webp",
-    "alt": "Dior Groove 25 · Dior Oblique blu",
-    "city": "",
-    "blurb": "Esplora la selezione"
-  },
-  {
-    "slug": "dolce-gabbana",
-    "name": "Dolce & Gabbana",
-    "image": "/img/classico-16322731671855.webp",
-    "alt": "Dolce & Gabbana · Calfskin Small Sicily Soft Satchel Yellow",
-    "city": "",
-    "blurb": "Esplora la selezione"
-  },
-  {
-    "slug": "dooney-bourke",
-    "name": "Dooney & Bourke",
-    "image": "/img/selezione-016.webp",
-    "alt": "Dooney & Bourke · Eva shopper con pochette",
-    "city": "",
-    "blurb": "Esplora la selezione"
-  },
-  {
-    "slug": "fendi",
-    "name": "Fendi",
-    "image": "/img/selezione-019.webp",
-    "alt": "Fendi · Peekaboo Selleria azzurra",
-    "city": "",
-    "blurb": "Esplora la selezione"
-  },
-  {
-    "slug": "furla",
-    "name": "Furla",
-    "image": "/img/accessorio-22.webp",
-    "alt": "Furla · Occhiali neri",
-    "city": "",
-    "blurb": "Esplora la selezione"
-  },
-  {
-    "slug": "givenchy",
-    "name": "Givenchy",
-    "image": "/img/selezione-020.webp",
-    "alt": "Givenchy · Mini Horizon verde oliva",
-    "city": "",
-    "blurb": "Esplora la selezione"
-  },
-  {
-    "slug": "goyard",
-    "name": "Goyard",
-    "image": "/img/classico-16323148448047.webp",
-    "alt": "Goyard · Goyardine Saint Louis PM Sky Blue",
-    "city": "",
-    "blurb": "Esplora la selezione"
-  },
-  {
-    "slug": "gucci",
-    "name": "Gucci",
-    "image": "/img/selezione-022.webp",
-    "alt": "Gucci · Ophidia Dome GG",
-    "city": "",
-    "blurb": "Esplora la selezione"
-  },
-  {
-    "slug": "hermes",
-    "name": "Hermès",
-    "image": "/img/selezione-029.webp",
-    "alt": "Hermès · Birkin 30 Rose Tyrien",
-    "city": "",
-    "blurb": "Esplora la selezione"
-  },
-  {
-    "slug": "jacquemus",
-    "name": "Jacquemus",
-    "image": "/img/selezione-003.webp",
-    "alt": "Jacquemus · Borsa a mano marrone con patta",
-    "city": "",
-    "blurb": "Esplora la selezione"
-  },
-  {
-    "slug": "just-cavalli",
-    "name": "Just Cavalli",
-    "image": "/img/accessorio-21.webp",
-    "alt": "Just Cavalli · Occhiali neri",
-    "city": "",
-    "blurb": "Esplora la selezione"
-  },
-  {
-    "slug": "loewe",
-    "name": "Loewe",
-    "image": "/img/selezione-035.webp",
-    "alt": "Loewe · Paula’s Ibiza Basket",
-    "city": "",
-    "blurb": "Esplora la selezione"
-  },
-  {
-    "slug": "louis-vuitton",
-    "name": "Louis Vuitton",
-    "image": "/img/selezione-002.webp",
-    "alt": "Louis Vuitton · Mini bauletto Monogram",
-    "city": "",
-    "blurb": "Esplora la selezione"
-  },
-  {
-    "slug": "marc-jacobs",
-    "name": "Marc Jacobs",
-    "image": "/img/selezione-052.webp",
-    "alt": "Marc Jacobs · The Tote Bag nera",
-    "city": "",
-    "blurb": "Esplora la selezione"
-  },
-  {
-    "slug": "michael-kors",
-    "name": "Michael Kors",
-    "image": "/img/selezione-053.webp",
-    "alt": "Michael Kors · Borsa a spalla rosa cipria",
-    "city": "",
-    "blurb": "Esplora la selezione"
-  },
-  {
-    "slug": "miu-miu",
-    "name": "Miu Miu",
-    "image": "/img/selezione-001.webp",
-    "alt": "Miu Miu · Hobo matelassé rossa",
-    "city": "",
-    "blurb": "Esplora la selezione"
-  },
-  {
-    "slug": "mulberry",
-    "name": "Mulberry",
-    "image": "/img/classico-16321278050607.webp",
-    "alt": "Mulberry · Soft Buffalo Medium Alexa Oak",
-    "city": "",
-    "blurb": "Esplora la selezione"
-  },
-  {
-    "slug": "pinko",
-    "name": "Pinko",
-    "image": "/img/selezione-058.webp",
-    "alt": "Pinko · Borsa celeste con fibbia",
-    "city": "",
-    "blurb": "Esplora la selezione"
-  },
-  {
-    "slug": "prada",
-    "name": "Prada",
-    "image": "/img/selezione-059.webp",
-    "alt": "Prada · Promenade grande gialla",
-    "city": "",
-    "blurb": "Esplora la selezione"
-  },
-  {
-    "slug": "prada-re-edition-2005",
-    "name": "Prada Re-Edition 2005",
-    "image": "/img/pinterest-borsa-prd.webp",
-    "alt": "Prada Re-Edition 2005 · Re-Nylon nero",
-    "city": "",
-    "blurb": "Esplora la selezione"
-  },
-  {
-    "slug": "saint-laurent",
-    "name": "Saint Laurent",
-    "image": "/img/selezione-069.webp",
-    "alt": "Saint Laurent · Borsa a mano rosa",
-    "city": "",
-    "blurb": "Esplora la selezione"
-  },
-  {
-    "slug": "selezione-refined",
-    "name": "Selezione REFINED",
-    "image": "/img/selezione-075.webp",
-    "alt": "Bauletto giallo pastello",
-    "city": "",
-    "blurb": "Esplora la selezione"
-  },
-  {
-    "slug": "strathberry",
-    "name": "Strathberry",
-    "image": "/img/selezione-071.webp",
-    "alt": "Strathberry · Nest Shoulder nera",
-    "city": "",
-    "blurb": "Esplora la selezione"
-  },
-  {
-    "slug": "telfar",
-    "name": "Telfar",
-    "image": "/img/classico-16323119350063.webp",
-    "alt": "Telfar · Metallic Vegan Leather Medium Shopping Bag Gold",
-    "city": "",
-    "blurb": "Esplora la selezione"
-  },
-  {
-    "slug": "the-row",
-    "name": "The Row",
-    "image": "/img/classico-16321475281199.webp",
-    "alt": "The Row · Polished Saddle Calfskin Soft Margaux 10 Bag Mouse Grey",
-    "city": "",
-    "blurb": "Esplora la selezione"
-  },
-  {
-    "slug": "tory-burch",
-    "name": "Tory Burch",
-    "image": "/img/accessorio-6.webp",
-    "alt": "Tory Burch · Kira Cat Eye",
-    "city": "",
-    "blurb": "Esplora la selezione"
-  },
-  {
-    "slug": "valentino",
-    "name": "Valentino",
-    "image": "/img/selezione-073.webp",
-    "alt": "Valentino · Rockstud Vertical Tote nera",
-    "city": "",
-    "blurb": "Esplora la selezione"
-  },
-  {
-    "slug": "valentino-garavani",
-    "name": "Valentino Garavani",
-    "image": "/img/classico-16323143893295.webp",
-    "alt": "Valentino Garavani · Pebbled Calfskin Rockstud Top Handle Shoulder Bag Marine",
-    "city": "",
-    "blurb": "Esplora la selezione"
-  },
-  {
-    "slug": "versace",
-    "name": "Versace",
-    "image": "/img/classico-16323163095343.webp",
-    "alt": "Versace · Grained Calfskin Small La Medusa Top Handle Bag Lapis",
-    "city": "",
-    "blurb": "Esplora la selezione"
-  },
-  {
-    "slug": "zadig-voltaire",
-    "name": "Zadig & Voltaire",
-    "image": "/img/accessorio-20.webp",
-    "alt": "Zadig & Voltaire · Occhiali oro rosa",
-    "city": "",
-    "blurb": "Esplora la selezione"
+const MAISON_LABELS: Record<string, string> = {
+  "balenciaga": "Balenciaga",
+  "bottega-veneta": "Bottega Veneta",
+  "burberry": "Burberry",
+  "chanel": "Chanel",
+  "chloe": "Chloé",
+  "christian-dior": "Christian Dior",
+  "celine": "Céline",
+  "dior": "Dior",
+  "dior-groove-25": "Dior Groove 25",
+  "dolce-gabbana": "Dolce & Gabbana",
+  "dooney-bourke": "Dooney & Bourke",
+  "fendi": "Fendi",
+  "furla": "Furla",
+  "givenchy": "Givenchy",
+  "goyard": "Goyard",
+  "gucci": "Gucci",
+  "hermes": "Hermès",
+  "jacquemus": "Jacquemus",
+  "just-cavalli": "Just Cavalli",
+  "loewe": "Loewe",
+  "louis-vuitton": "Louis Vuitton",
+  "marc-jacobs": "Marc Jacobs",
+  "michael-kors": "Michael Kors",
+  "miu-miu": "Miu Miu",
+  "mulberry": "Mulberry",
+  "pinko": "Pinko",
+  "prada": "Prada",
+  "prada-re-edition-2005": "Prada Re-Edition 2005",
+  "saint-laurent": "Saint Laurent",
+  "selezione-refined": "Selezione REFINED",
+  "strathberry": "Strathberry",
+  "telfar": "Telfar",
+  "the-row": "The Row",
+  "tory-burch": "Tory Burch",
+  "valentino": "Valentino",
+  "valentino-garavani": "Valentino Garavani",
+  "versace": "Versace",
+  "zadig-voltaire": "Zadig & Voltaire"
+};
+
+export type Maison = { slug: string; name: string; image: string; alt: string };
+
+export function catalogMaisons(products: CardProduct[]): Maison[] {
+  const maisons = new Map<string, Maison>();
+  for (const product of products) {
+    const image = product.images[0];
+    if (image && !maisons.has(product.maison)) {
+      maisons.set(product.maison, {
+        slug: product.maison,
+        name: maisonName(product),
+        image: image.src,
+        alt: image.alt,
+      });
+    }
   }
-];
+  return [...maisons.values()].sort((a, b) => a.name.localeCompare(b.name, "it"));
+}
 
 export const COLOR_FAMILIES = [
   { slug: "black", name: "Nero", hex: "#14110f" },
@@ -465,12 +218,24 @@ export function categoryName(slug: string) {
   return STORE_CATEGORIES.find((c) => c.slug === slug)?.name ?? slug;
 }
 
-export function maisonName(slug: string) {
-  return MAISONS.find((m) => m.slug === slug)?.name ?? slug;
+export function maisonName(product: Pick<CardProduct, "maison" | "maisonLabel">) {
+  return product.maisonLabel || MAISON_LABELS[product.maison] || product.maison;
 }
 
-/** Costruisce URL ridimensionato e ritagliato per fotografie remote; i path locali restano invariati. */
 export function photoUrl(src: string, w: number, h?: number) {
-  if (!src.startsWith("http")) return src;
-  return `${src}?auto=compress&cs=tinysrgb&fit=crop&w=${w}${h ? `&h=${h}` : ""}`;
+  if (!src.startsWith("https://")) return src;
+  const url = new URL(src);
+  if (url.hostname === "cdn.shopify.com") {
+    url.searchParams.set("width", String(w));
+    return url.toString();
+  }
+  if (url.hostname === "images.pexels.com") {
+    url.searchParams.set("auto", "compress");
+    url.searchParams.set("cs", "tinysrgb");
+    url.searchParams.set("fit", "crop");
+    url.searchParams.set("w", String(w));
+    if (h) url.searchParams.set("h", String(h));
+    return url.toString();
+  }
+  return src;
 }
